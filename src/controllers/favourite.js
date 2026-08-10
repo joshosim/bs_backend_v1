@@ -5,9 +5,10 @@ const mongoose = require("mongoose");
 //to get all books on the home page
 const getFavourite = async (req, res) => {
   try {
+    // ⚡ Bolt: added .lean() to avoid hydrating full Mongoose documents for read-only query
     const books = await Favourite.find({ favouriteId: true }).sort({
       createdAt: -1,
-    });
+    }).lean();
     res.status(200).json(books);
   } catch (error) {
     console.error(error);
