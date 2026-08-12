@@ -7,7 +7,7 @@ const getFavourite = async (req, res) => {
   try {
     const books = await Favourite.find({ favouriteId: true }).sort({
       createdAt: -1,
-    });
+    }).lean(); // ⚡ Bolt: Use .lean() for faster read-only queries by skipping Mongoose document hydration
     res.status(200).json(books);
   } catch (error) {
     console.error(error);
