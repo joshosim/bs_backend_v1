@@ -46,7 +46,9 @@ const createBook = async (req, res, next) => {
 //to get all books on the home page
 const getBooks = async (req, res) => {
   try {
-    const books = await Book.find({}).sort({ createdAt: -1 });
+    // ⚡ Bolt: Added .lean() to optimize performance by returning plain JS objects instead of heavy Mongoose documents.
+    // This reduces memory overhead and query execution time since this is a read-only operation.
+    const books = await Book.find({}).sort({ createdAt: -1 }).lean();
     res.status(200).json(books);
   } catch (error) {
     console.error(error);
