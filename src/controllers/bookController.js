@@ -46,7 +46,9 @@ const createBook = async (req, res, next) => {
 //to get all books on the home page
 const getBooks = async (req, res) => {
   try {
-    const books = await Book.find({}).sort({ createdAt: -1 });
+    // ⚡ Bolt: Using .lean() for read-only queries to bypass Mongoose hydration
+    // This returns plain JS objects, reducing memory usage and improving execution time
+    const books = await Book.find({}).sort({ createdAt: -1 }).lean();
     res.status(200).json(books);
   } catch (error) {
     console.error(error);
