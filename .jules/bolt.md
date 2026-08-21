@@ -1,0 +1,1 @@
+## 2026-08-21 - Adding .lean() to Mongoose find Queries\n**Learning:** Read-only endpoints fetching lists in Mongoose suffer from significant hydration overhead without .lean().\n**Action:** Always append .lean() to Mongoose queries when returning raw JSON data directly without modifying it.
