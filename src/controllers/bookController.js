@@ -46,7 +46,9 @@ const createBook = async (req, res, next) => {
 //to get all books on the home page
 const getBooks = async (req, res) => {
   try {
-    const books = await Book.find({}).sort({ createdAt: -1 });
+    // ⚡ Bolt: Append .lean() for read-only query to return plain JS objects,
+    // significantly reducing memory overhead and execution time.
+    const books = await Book.find({}).sort({ createdAt: -1 }).lean();
     res.status(200).json(books);
   } catch (error) {
     console.error(error);

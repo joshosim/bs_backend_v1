@@ -1,0 +1,3 @@
+## 2024-02-14 - Mongoose `.lean()` for Read-Only Operations
+**Learning:** For Mongoose queries that only read data (like fetching lists of books or favourites for an API response), returning full Mongoose documents adds significant overhead. Mongoose documents include internal state, getters/setters, and methods (like `.save()`).
+**Action:** Always append `.lean()` to Mongoose `.find()`, `.findOne()`, or `.findById()` queries when the resulting data will only be serialized and sent to the client. This bypasses document instantiation and returns plain JavaScript objects, improving performance and reducing memory usage.
